@@ -13,6 +13,7 @@ jobs:
   vitest:
     name: vitest (satteri ${{ matrix.satteri }})
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     strategy:
       fail-fast: false
@@ -33,6 +34,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # The oldest supported satteri is installed outside the lockfile on purpose.
+      # arbitre ignore=adhoc-packages
       - name: Install satteri ${{ matrix.satteri }}
         if: matrix.satteri != 'lockfile'
         run: pnpm add -D satteri@${{ matrix.satteri }}
