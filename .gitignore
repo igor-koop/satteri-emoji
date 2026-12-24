@@ -9,6 +9,7 @@
 !/mise.lock
 !/mise.toml
 !/hk.pkl
+!/.typos.toml
 
 !/package.json
 !/pnpm-lock.yaml
